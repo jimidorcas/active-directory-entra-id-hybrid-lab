@@ -31,14 +31,14 @@ The lab focused on configuring the directory environment, setting up synchronisa
 ### 1. On-Premises Active Directory Configuration
 After installing Windows Server and promoting it to a Domain Controller for the local domain **`jimidorcas.local`**, I created a custom Organizational Unit (OU) structure (`JD LTD` containing `Staff` and `Groups`) to organize domain objects and prepare them for scoped cloud synchronization.
 
-![Active Directory Users and Computers showing jimidorcas.local and JD LTD OU](screenshots/ad-ou-structure.png)
+![Active Directory Users and Computers showing jimidorcas.local and JD LTD OU](screenshots/ad-ou-structure.jpg)
 
 ---
 
 ### 2. Microsoft Entra ID Role Assignment
 In the Microsoft Entra admin center, I verified that the administrative account held the **Hybrid Identity Administrator** role, which is required to register the provisioning agent and manage directory synchronization.
 
-![Microsoft Entra ID Assigned Roles showing Hybrid Identity Administrator](screenshots/entra-hybrid-role.png)
+![Microsoft Entra ID Assigned Roles showing Hybrid Identity Administrator](screenshots/entra-hybrid-role.jpg)
 
 ---
 
@@ -53,7 +53,7 @@ Next, I downloaded and installed the **Microsoft Entra Provisioning Agent** on t
 
 To confirm hybrid identity synchronization was working end-to-end, I created a test user (**Jane Doe**) inside the on-premises **`Staff`** OU and triggered a sync cycle. Within minutes, the user appeared in the **Microsoft Entra ID > Users** blade as a synced directory object.
 
-![Microsoft Entra ID Users blade showing synced user Jane Doe](screenshots/entra-verified-user.png)
+![Microsoft Entra ID Users blade showing synced user Jane Doe](screenshots/entra-verified-user.jpg)
 
 ---
 
