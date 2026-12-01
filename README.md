@@ -19,50 +19,45 @@ The lab focused on configuring the directory environment, setting up synchronisa
 
 | Component | Configuration |
 |---|---|
-| Virtualisation platform | [Fusion] |
-| Server operating system | Windows Server [2025] |
+| Virtualisation platform | Fusion |
+| Server operating system | Windows Server 2025 |
 | On-premises directory | Active Directory Domain Services |
 | Cloud identity platform | Microsoft Entra ID |
 | Synchronisation method | Microsoft Entra Cloud Sync |
 | Verification | Confirmed a synchronised user appeared in Microsoft Entra ID |
 
-## Implementation
+## Implementation Steps
 
-### 1. Windows Server and Active Directory
+### 1. On-Premises Active Directory Configuration
+After installing Windows Server and promoting it to a Domain Controller for the local domain **`jimidorcas.local`**, I created a custom Organizational Unit (OU) structure (`JD LTD` containing `Staff` and `Groups`) to organize domain objects and prepare them for scoped cloud synchronization.
 
-Set up a Windows Server virtual machine and configured the on-premises Active Directory environment.
+![Active Directory Users and Computers showing jimidorcas.local and JD LTD OU](screenshots/ad-ou-structure.png)
 
-See the screenshots in the `screenshots/` directory.
+---
 
-### 2. Microsoft Entra ID
+### 2. Microsoft Entra ID Role Assignment
+In the Microsoft Entra admin center, I verified that the administrative account held the **Hybrid Identity Administrator** role, which is required to register the provisioning agent and manage directory synchronization.
 
-Created a Microsoft Entra ID environment to serve as the cloud directory for the hybrid identity lab.
+![Microsoft Entra ID Assigned Roles showing Hybrid Identity Administrator](screenshots/entra-hybrid-role.png)
 
-### 3. Microsoft Entra Cloud Sync
+---
 
-Configured Microsoft Entra Cloud Sync to connect the on-premises directory with Microsoft Entra ID.
+### 3. Configuring Microsoft Entra Cloud Sync
+Next, I downloaded and installed the **Microsoft Entra Provisioning Agent** on the Domain Controller and linked it to my Microsoft Entra tenant and the `jimidorcas.local` Active Directory domain. Once registered, I scoped the Cloud Sync configuration in the Entra portal to synchronize the **`JD LTD`** OU.
 
-### 4. Synchronisation Verification
+![Microsoft Entra Provisioning Agent Configuration Wizard](screenshots/Entra%20setup1.PNG)
 
-Verified that a user from the on-premises directory appeared in Microsoft Entra ID after synchronisation.
+---
 
-This provided evidence that the configured synchronisation process was working for the tested user.
+## Verification
 
-## Skills Demonstrated
+To confirm hybrid identity synchronization was working end-to-end, I created a test user (**Jane Doe**) inside the on-premises **`Staff`** OU and triggered a sync cycle. Within minutes, the user appeared in the **Microsoft Entra ID > Users** blade as a synced directory object.
 
-- Windows Server fundamentals
-- Active Directory Domain Services
-- Microsoft Entra ID fundamentals
-- Microsoft Entra Cloud Sync
-- Hybrid identity concepts
-- User and directory management
-- Configuration troubleshooting and technical documentation
+![Microsoft Entra ID Users blade showing synced user Jane Doe](screenshots/entra-verified-user.png)
 
-## Evidence
+---
 
-The `screenshots/` directory contains supporting evidence of the lab setup, configuration and synchronisation verification.
+## Troubleshooting & Lessons Learned
 
-
-## Learning Outcomes
-
-This lab provided practical exposure to the relationship between an on-premises directory and a cloud identity platform. It also reinforced the importance of verifying synchronisation rather than assuming that a configuration has succeeded.
+* **Pivoting from Entra Connect Sync to Entra Cloud Sync:** I initially attempted to configure directory synchronization using **Microsoft Entra Connect Sync** (the traditional on-premises sync engine), but encountered installation and configuration issues in the lab environment.
+* **Resolution:** I switched to **Microsoft Entra Cloud Sync**, which uses a lightweight provisioning agent on the Domain Controller while keeping sync orchestration in the cloud. This resolved the setup issues and cleanly synchronized the targeted `JD LTD` Organizational Unit to Microsoft Entra ID.
