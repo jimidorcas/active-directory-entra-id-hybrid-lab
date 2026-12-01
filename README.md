@@ -38,7 +38,7 @@ After installing Windows Server and promoting it to a Domain Controller for the 
 ### 2. Microsoft Entra ID Role Assignment
 In the Microsoft Entra admin center, I verified that the administrative account held the **Hybrid Identity Administrator** role, which is required to register the provisioning agent and manage directory synchronization.
 
-![Microsoft Entra ID Assigned Roles showing Hybrid Identity Administrator](screenshots/entra-hybrid-role.jpg)
+![Microsoft Entra ID Assigned Roles showing Hybrid Identity Administrator](screenshots/entra-hybrid-role.heic)
 
 ---
 
