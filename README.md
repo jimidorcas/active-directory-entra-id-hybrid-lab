@@ -38,7 +38,7 @@ After installing Windows Server and promoting it to a Domain Controller for the 
 ### 2. Microsoft Entra ID Role Assignment
 In the Microsoft Entra admin center, I verified that the administrative account held the **Hybrid Identity Administrator** role, which is required to register the provisioning agent and manage directory synchronization.
 
-![Microsoft Entra ID Assigned Roles showing Hybrid Identity Administrator](screenshots/entra-hybrid-role.heic)
+![Microsoft Entra ID Assigned Roles showing Hybrid Identity Administrator](screenshots/entra-hybrid-role.jpg)
 
 ---
 
@@ -53,7 +53,7 @@ Next, I downloaded and installed the **Microsoft Entra Provisioning Agent** on t
 
 To confirm hybrid identity synchronization was working end-to-end, I created a test user (**Jane Doe**) inside the on-premises **`Staff`** OU and triggered a sync cycle. Within minutes, the user appeared in the **Microsoft Entra ID > Users** blade as a synced directory object.
 
-![Microsoft Entra ID Users blade showing synced user Jane Doe](screenshots/entra-verified-user.jpg)
+![Microsoft Entra ID Users blade showing synced user Jane Doe](screenshots/entra-verified-user.heic)
 
 ---
 
